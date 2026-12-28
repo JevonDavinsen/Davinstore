@@ -1,0 +1,36 @@
+{
+ "name": "Davinstore",
+ "short_name": "Davinstore",
+ "description": "Top up game tanpa daftar. Ketik jumlah yang kamu butuhin, kita cariin kombinasi paket termurah.",
+ "lang": "id",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#1c1c1e",
+ "theme_color": "#1c1c1e",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

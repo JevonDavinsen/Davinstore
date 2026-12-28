@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /pesanan/
+Disallow: /api/
+
+Sitemap: https://davin-store.vercel.app/sitemap.xml
