@@ -45,11 +45,13 @@ export function Calc() {
       {best && <A className="btn" to={`/topup/${slug}?butuh=${best.qty}`}>Beli {g.name}</A>}</section></div></div>
 }
 
+const ArtCard = ({ a }) => <A className="ac" to={'/artikel/' + a.slug}><img src={`/artikel-img/${a.slug}.webp`} alt="" width="1200" height="750" loading="lazy" /><span><b>{a.title}</b><small>{a.mins} menit baca</small></span></A>
 export function Articles({ slug }) {
   const a = ARTICLES.find((x) => x.slug === slug); useTitle(a ? a.title : 'Artikel')
   if (slug && !a) return <Missing />
-  return a ? <article className="pg read"><A to="/artikel">Semua artikel</A><h1>{a.title}</h1>{a.body.map((p) => <p key={p}>{p}</p>)}</article>
-    : <div className="pg"><h1>Artikel</h1>{ARTICLES.map((x) => <A key={x.slug} className="art" to={'/artikel/' + x.slug}><b>{x.title}</b><small>{x.mins} menit baca</small></A>)}</div>
+  return a ? <article className="pg read"><A to="/artikel">Semua artikel</A><h1>{a.title}</h1><p className="rd-m">{a.mins} menit baca</p><img className="rd-i" src={`/artikel-img/${a.slug}.webp`} alt="" width="1200" height="750" />{a.body.map((p) => <p key={p}>{p}</p>)}
+    <h2>Baca juga</h2><div className="arts sm">{ARTICLES.filter((x) => x.slug !== a.slug).slice(0, 3).map((x) => <ArtCard key={x.slug} a={x} />)}</div></article>
+    : <div className="pg"><h1>Artikel</h1><p className="lead">Panduan singkat biar top up aman dan nggak salah kirim.</p><div className="arts">{ARTICLES.map((x) => <ArtCard key={x.slug} a={x} />)}</div></div>
 }
 export const Missing = () => { useTitle('Halaman nggak ada'); return <div className="empty"><h1>Halaman ini nggak ada</h1><p>Link-nya mungkin salah ketik.</p><A className="btn" to="/">Ke beranda</A></div> }
 

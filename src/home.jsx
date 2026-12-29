@@ -59,6 +59,6 @@ export default function Home() {
     <section className="sec"><h2>Alat buat pemain</h2><div className="tools">{TOOLS.map(([to, i, t, d]) => <A key={t} to={to}><Icon n={i} s={26} /><b>{t}</b><small>{d}</small></A>)}</div></section>
     <section className="sec warn"><div><h2>Kita nggak pernah minta password atau OTP</h2><p>Kalau ada yang minta atas nama Davinstore, atau nyuruh pasang APK dari link, itu penipuan.</p></div><A className="btn dark" to="/artikel/ciri-penipuan-topup">Kenali cirinya</A></section>
     <section className="sec two" id="tanya"><div><h2>Sering ditanya</h2>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-      <div><h2>Artikel</h2>{ARTICLES.slice(0, 5).map((a) => <A key={a.slug} className="art" to={`/artikel/${a.slug}`}><b>{a.title}</b><small>{a.mins} menit baca</small></A>)}{ARTICLES.length > 5 && <A className="more" to="/artikel">Lihat semua artikel</A>}</div></section>
+      <div><h2>Artikel</h2>{ARTICLES.slice(0, 5).map((a) => <A key={a.slug} className="art pic" to={`/artikel/${a.slug}`}><img src={`/artikel-img/${a.slug}.webp`} alt="" width="96" height="60" loading="lazy" /><span><b>{a.title}</b><small>{a.mins} menit baca</small></span></A>)}{ARTICLES.length > 5 && <A className="more" to="/artikel">Lihat semua artikel</A>}</div></section>
   </>
 }

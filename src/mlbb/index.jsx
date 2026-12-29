@@ -6,6 +6,7 @@ import { cheapest, rp } from '../logic.js'
 import { useShop } from '../shop.js'
 import { A, Icon, useTitle } from '../ui.jsx'
 import { Hero } from './kartu.jsx'
+import { Build } from './item.jsx'
 
 const ROLES = ['Tank', 'Fighter', 'Assassin', 'Mage', 'Marksman', 'Support'], LANES = ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam']
 const ST = { baru: 'Baru', buff: 'Buff', nerf: 'Nerf' }
@@ -46,6 +47,9 @@ function Skins({ h, at, pick }) {
     <div className="m-skin" role="group" aria-label="Pilih skin">{h.skins.map(([t, r, g], k) => <button type="button" key={t} className={any && !g ? 'no' : undefined} aria-pressed={(any || at >= 0) && k === i} onClick={() => pick(k)}>{t}{r && <small>{r}</small>}</button>)}</div>
     <p className="hint">Daftar dari <a href="https://mobile-legends.fandom.com" target="_blank" rel="noreferrer">Mobile Legends Wiki</a> (CC BY-SA). Harga dan ketersediaannya cek di dalam game.</p></div></section>
 }
+const sl = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const ikon = (n, set) => 'emblem/' + (set ? (n === 'Common' ? 'basic-common-emblem' : `custom-${sl(n)}-emblem`) : sl(n) + (n === 'Inspire' || n === 'Weapon Master' ? '-talent' : ''))
+const Ikon = ({ f, t, n }) => <li><img src={`/${f}.webp`} alt="" width="48" height="48" loading="lazy" /><span><small>{t}</small><b>{n}</b></span></li>
 function Detail({ h }) {
   const [at, setAt] = useState(-1), [no, setNo] = useState(false), big = !no && h.skins[0]?.[2]
   useTitle(`Build ${h.name}`)
@@ -55,9 +59,10 @@ function Detail({ h }) {
       <div><h1>{h.name}</h1><p>{h.roles.join(' / ')}</p><dl><div><dt>Lane</dt><dd>{h.lanes.join(', ')}</dd></div><div><dt>Kesulitan</dt><dd>{h.diff} dari 10</dd></div><div><dt>Battle spell</dt><dd>{h.spell.join(' atau ')}</dd></div></dl><A className="btn mh-b" to="/topup/mobile-legends">Top up diamond</A></div></div>
     <div className="ord"><div>
       {h.note && <section className={'m-note ' + h.st}><b>{{ buff: 'Di-buff', nerf: 'Di-nerf' }[h.st] || 'Diubah'} di patch {patch.version}</b><p>{h.note}</p></section>}
-      <section className="step"><div className="step-b"><h2>Build item</h2><ol className="m-build">{h.build.map(([t, d], k) => <li key={k}><b>{t}</b>{d && <span>{d}</span>}</li>)}</ol>
-        <p className="hint">{h.src ? <>{h.low && 'Data build buat hero ini masih sedikit. '}Dari build komunitas di <a href={h.src} target="_blank" rel="noreferrer">mlbb.io</a>.</> : 'Perkiraan dari tipe heronya, belum ada build khusus.'}</p></div></section>
-      <section className="step"><div className="step-b"><h2>Emblem {h.emblem.set}</h2><ul className="m-emb">{[h.emblem.t1, h.emblem.t2, h.emblem.t3].map((t, k) => <li key={k}><small>Talent {k + 1}</small><b>{t}</b></li>)}</ul></div></section>
+      <section className="step"><div className="step-b"><h2>Build item</h2><Build list={h.build} />
+        <p className="hint">Klik item buat lihat cara bikinnya. {h.src ? <>{h.n ? `Dirangkum dari ${h.n} build komunitas` : 'Data build buat hero ini masih sedikit, dari build komunitas'}{h.n > 0 && h.n < 5 && ' (sampelnya masih sedikit)'} di <a href={h.src} target="_blank" rel="noreferrer">mlbb.io</a>.</> : 'Perkiraan dari tipe heronya, belum ada build khusus.'}</p></div></section>
+      <section className="step"><div className="step-b"><h2>Emblem dan talent</h2><ul className="m-emb pic"><Ikon f={ikon(h.emblem.set, 1)} t="Emblem" n={h.emblem.set} />{['t1', 't2', 't3'].map((t, k) => <Ikon key={t} f={ikon(h.emblem[t])} t={`Talent ${k + 1}`} n={h.emblem[t]} />)}</ul></div></section>
+      <section className="step"><div className="step-b"><h2>Battle spell</h2><ul className="m-emb pic">{h.spell.map((s, k) => <Ikon key={s} f={'spell/' + sl(s)} t={k ? 'Alternatif' : 'Utama'} n={s} />)}</ul></div></section>
       <section className="step"><div className="step-b"><h2>Cara main</h2><p>{h.tips}</p></div></section>
       {h.skins.length > 0 && <Skins h={h} at={at} pick={setAt} />}
     </div><aside className="m-side"><Diamond title={`Mau skin ${at > 0 ? h.skins[at][0] : h.name}?`} sub="Top up diamond dulu di sini." /></aside></div>
